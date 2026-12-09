@@ -7,10 +7,10 @@
     "node": ">=18.18.0"
   },
   "scripts": {
-    "install:all": "npm --prefix client install",
-    "postinstall": "npm --prefix client install",
+    "install:all": "node -e \"var fs=require('fs'),cp=require('child_process');if(fs.existsSync('client/package.json'))cp.execSync('npm --prefix client install',{stdio:'inherit'});else console.log('client/package.json not found — skipping client install');\"",
+    "postinstall": "node -e \"var fs=require('fs'),cp=require('child_process');if(fs.existsSync('client/package.json'))cp.execSync('npm --prefix client install',{stdio:'inherit'});\"",
     "dev": "npm --prefix client run dev",
-    "build": "node -e \"var fs=require('fs'),cp=require('child_process'),need=0;if(!fs.existsSync('client/node_modules/vite'))need=1;if(!fs.existsSync('client/node_modules/typescript'))need=1;if(need)cp.execSync('npm --prefix client install',{stdio:'inherit'});cp.execSync('npm --prefix client run build',{stdio:'inherit'});\"",
+    "build": "node -e \"var fs=require('fs'),path=require('path'),cp=require('child_process');if(fs.existsSync('client/package.json')){var need=!fs.existsSync('client/node_modules/vite')||!fs.existsSync('client/node_modules/typescript');if(need)cp.execSync('npm --prefix client install',{stdio:'inherit'});cp.execSync('npm --prefix client run build',{stdio:'inherit'});}else if(fs.existsSync('preview.html')){console.warn('Warning: client/package.json missing in repo. Publishing standalone preview.html fallback to client/dist. Upload the full client/ folder for Vite + Supabase features.');fs.mkdirSync('client/dist',{recursive:true});fs.copyFileSync('preview.html','client/dist/index.html');if(fs.existsSync('media'))fs.cpSync('media','client/dist/media',{recursive:true});}else{throw new Error('Missing client/package.json and preview.html. Upload the complete Ovea project folders (including client/) to GitHub.');}\"",
     "preview": "npm --prefix client run preview",
     "typecheck": "npm --prefix client run typecheck"
   }

@@ -592,7 +592,7 @@
     const RESERVED_OWNER_HANDLES = new Set(['ovea', 'ovea.owner', 'oveaofficial', 'ovea_owner', 'ovea.admin', 'owner']);
     const RESERVED_OWNER_ROLES = new Set(['owner', 'app owner', 'sole owner', 'official owner', 'founder', 'ceo']);
     function stripFakeTicks(v) {
-      return String(v ?? '').replace(/[\u2713\u2714\u2611\u2705\uD83D\uDCA0\uD83D\uDD35\uD83D\uDD37]/gu, '').replace(/\s{2,}/g, ' ').trim();
+      return String(v ?? '').replace(/\u2713|\u2714|\u2611|\u2705|\u{1F4A0}|\u{1F535}|\u{1F537}/gu, '').replace(/\s{2,}/g, ' ').trim();
     }
     function isReservedOwnerHandle(u) {
       return RESERVED_OWNER_HANDLES.has(String(u || '').trim().replace(/^@/, '').toLowerCase());

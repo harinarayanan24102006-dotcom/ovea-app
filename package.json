@@ -1,0 +1,17 @@
+{
+  "name": "ovea-social",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OVEA (By Owner · Blue Tick & User Premium Pack) – Liquid Glass Social Media Platform",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix client install",
+    "postinstall": "npm --prefix client install",
+    "dev": "npm --prefix client run dev",
+    "build": "node -e \"var fs=require('fs'),cp=require('child_process'),need=0;if(!fs.existsSync('client/node_modules/vite'))need=1;if(!fs.existsSync('client/node_modules/typescript'))need=1;if(need)cp.execSync('npm --prefix client install',{stdio:'inherit'});cp.execSync('npm --prefix client run build',{stdio:'inherit'});\"",
+    "preview": "npm --prefix client run preview",
+    "typecheck": "npm --prefix client run typecheck"
+  }
+}
